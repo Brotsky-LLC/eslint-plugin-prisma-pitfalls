@@ -1,0 +1,22 @@
+{
+  "name": "@brotskyllc/eslint-plugin-prisma-pitfalls",
+  "version": "0.1.0",
+  "description": "ESLint rules for Prisma bugs that pass mocked unit tests and fail in production: soft-delete null relation filters, void advisory locks through $queryRaw, and multi-key GraphQL orderBy objects.",
+  "license": "MIT",
+  "author": "Brotsky, LLC",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": { ".": "./index.mjs" },
+  "files": ["index.mjs", "rules", "README.md", "LICENSE"],
+  "keywords": ["eslint", "eslintplugin", "eslint-plugin", "prisma", "graphql", "postgres"],
+  "scripts": {
+    "test": "bun test test"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "eslint": "^10.2.1"
+  }
+}

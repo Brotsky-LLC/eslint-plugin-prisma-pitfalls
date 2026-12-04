@@ -1,0 +1,48 @@
+# eslint-plugin-prisma-pitfalls
+
+ESLint rules for Prisma and GraphQL mistakes that pass mocked unit tests and
+then fail in production.
+
+| Rule | Catches |
+| --- | --- |
+| `prisma-pitfalls/no-is-null-relation-filter` | `rel: { is: null }` / `rel: { isNot: null }` on a client wrapped in `prisma-extension-soft-delete`. The extension merges `deletedAt: null` into the filter and Prisma rejects the query with `Unknown argument deletedAt`. Write `rel: null` or `NOT: { rel: null }`. |
+| `prisma-pitfalls/no-void-advisory-lock-query-raw` | `` $queryRaw`SELECT pg_advisory_xact_lock(...)` ``. The lock functions return `void`, which `@prisma/adapter-pg` cannot map, so the call throws `UnsupportedNativeDataType`. Use `$executeRaw`, add `::text`, or select `FROM pg_advisory_xact_lock(...)`. |
+| `prisma-pitfalls/no-multi-key-order-by-object` | `orderBy: { name: Asc, id: Asc }` in GraphQL variables. GraphQL coerces input objects in schema field order, so `id` wins. Use the array form, `[{ name: Asc }, { id: Asc }]`. |
+
+## Install
+
+```bash
+npm install --save-dev @brotskyllc/eslint-plugin-prisma-pitfalls
+```
+
+```js
+// eslint.config.mjs
+import prismaPitfalls from "@brotskyllc/eslint-plugin-prisma-pitfalls";
+
+export default [
+  prismaPitfalls.configs.recommended,
+];
+```
+
+Requires ESLint 9 or later (flat config).
+
+### Escape hatch
+
+If a query really runs on a client without the soft-delete extension, mark
+the line with a reason:
+
+```ts
+// is-null-filter-exception: runs on the unextended client
+const where = { template: { is: null } };
+```
+
+## Tests
+
+```bash
+bun install
+bun test
+```
+
+## License
+
+MIT © Brotsky, LLC
