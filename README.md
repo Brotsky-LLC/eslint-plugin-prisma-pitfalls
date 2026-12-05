@@ -43,6 +43,12 @@ bun install
 bun test
 ```
 
+## Credits
+
+Built for [MyGuardForce](https://www.myguardforce.com) and maintained by
+[Brotsky, LLC](https://www.brotskydesigns.com). Pull requests are managed with
+[PRLane](https://www.prlane.com).
+
 ## License
 
 MIT © Brotsky, LLC
