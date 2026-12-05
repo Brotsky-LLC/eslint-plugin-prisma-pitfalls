@@ -1,7 +1,6 @@
 name: Release
 # Push a tag that matches package.json (e.g. v0.1.0) to publish to npm.
-# Uses npm trusted publishing (OIDC) when it is set up for this package on
-# npmjs.com; otherwise falls back to an NPM_TOKEN repository secret.
+# Uses the GitHub Actions trusted publisher configured on npmjs.com.
 on:
   push:
     tags: ["v*"]
@@ -24,5 +23,3 @@ jobs:
           test "v${version}" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} does not match package.json ${version}"; exit 1; }
       - run: bun install --frozen-lockfile
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
