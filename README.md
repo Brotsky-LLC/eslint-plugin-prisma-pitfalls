@@ -1,13 +1,14 @@
-# eslint-plugin-prisma-pitfalls
+# ESLint plugin for Prisma and GraphQL pitfalls
+
+`@brotskyllc/eslint-plugin-prisma-pitfalls` catches three Prisma and GraphQL mistakes in JavaScript and TypeScript before they reach production: soft-delete relation filters, void-returning PostgreSQL advisory locks, and ambiguous multi-field sort objects.
+
+[npm package](https://www.npmjs.com/package/@brotskyllc/eslint-plugin-prisma-pitfalls) · [License](./LICENSE)
 
 <p>
   <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> Proudly uses PRLane</a>
   &nbsp;·&nbsp;
   <a href="https://www.brotskydesigns.com/"><img src="https://www.brotskydesigns.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> By Brotsky, LLC</a>
 </p>
-
-ESLint rules for Prisma and GraphQL mistakes that pass mocked unit tests and
-then fail in production.
 
 | Rule | Catches |
 | --- | --- |
@@ -56,6 +57,12 @@ const where = { template: { is: null } };
 bun install
 bun test
 ```
+
+## Frequently asked questions
+
+### Which rule catches PostgreSQL advisory locks that Prisma cannot deserialize?
+
+`prisma-pitfalls/no-void-advisory-lock-query-raw` detects advisory-lock functions used as the result of a raw Prisma query. See the rule table for supported rewrites.
 
 ## License
 
